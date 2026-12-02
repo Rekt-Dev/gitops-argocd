@@ -1,4 +1,4 @@
-# ArgoCD AppProject — homelab
+# ArgoCD AppProject — platform
 # AppProjects restrict which repos, clusters, and namespaces Applications
 # within the project can deploy to. This prevents a misconfigured Application
 # from accidentally modifying kube-system or deploying from an untrusted repo.
@@ -6,18 +6,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: homelab
+  name: platform
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
-  description: Homelab k8s cluster applications
+  description: Kubernetes cluster applications
 
   # Only these repos are trusted sources for this project
   sourceRepos:
     - https://github.com/Rekt-Dev/k8s-production-patterns
     - https://github.com/Rekt-Dev/k8s-observability-stack
-    - https://github.com/Rekt-Dev/gitops-argocd-homelab
+    - https://github.com/Rekt-Dev/gitops-argocd
     - https://prometheus-community.github.io/helm-charts
     - https://argoproj.github.io/argo-helm
 
@@ -50,6 +50,6 @@ spec:
     - name: read-only
       description: Read-only access to project applications
       policies:
-        - p, proj:homelab:read-only, applications, get, homelab/*, allow
+        - p, proj:platform:read-only, applications, get, platform/*, allow
       groups:
         - dev-team

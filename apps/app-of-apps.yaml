@@ -17,9 +17,9 @@ metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
-  project: homelab
+  project: platform
   source:
-    repoURL: https://github.com/Rekt-Dev/gitops-argocd-homelab
+    repoURL: https://github.com/Rekt-Dev/gitops-argocd
     targetRevision: main
     path: apps
   destination:

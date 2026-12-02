@@ -1,5 +1,5 @@
 # ArgoCD ConfigMap customizations
-# Modify default ArgoCD behavior for homelab usage
+# Modify default ArgoCD behavior for this cluster
 ---
 apiVersion: v1
 kind: ConfigMap

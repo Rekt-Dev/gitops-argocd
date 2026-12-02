@@ -1,10 +1,10 @@
-# gitops-argocd-homelab
+# gitops-argocd
 
-ArgoCD-based GitOps design for a kubeadm homelab cluster. All cluster application state is declared in this repository — no manual `kubectl apply` beyond the initial bootstrap. Uses the App of Apps pattern to manage multiple application repositories from a single control point.
+ArgoCD-based GitOps design for a kubeadm cluster. All cluster application state is declared in this repository — no manual `kubectl apply` beyond the initial bootstrap. Uses the App of Apps pattern to manage multiple application repositories from a single control point.
 
 ## Cluster Context
 
-- **Nodes:** k8s (control plane, 192.168.1.110), k8s1, k8s2
+- **Nodes:** k8s (control plane, 10.0.0.110), k8s1, k8s2
 - **CNI:** Calico
 - **Kubernetes version:** v1.35.x
 
@@ -18,7 +18,7 @@ apps/
   production-app.yaml      Deploys k8s-production-patterns workloads
   monitoring-app.yaml      Deploys k8s-observability-stack
 projects/
-  homelab-project.yaml     AppProject with source/destination restrictions
+  platform-project.yaml     AppProject with source/destination restrictions
 config/
   argocd-cm.yaml           ConfigMap customizations
   argocd-rbac-cm.yaml      RBAC for ArgoCD itself
@@ -55,7 +55,7 @@ helm install argocd argo/argo-cd \
 kubectl wait --for=condition=available deployment/argocd-server -n argocd --timeout=120s
 
 # Create the AppProject first (Applications reference it)
-kubectl apply -f projects/homelab-project.yaml
+kubectl apply -f projects/platform-project.yaml
 
 # Apply config
 kubectl apply -f config/
@@ -71,7 +71,7 @@ After the final command, ArgoCD takes over. All further application management i
 With the NodePort configuration, ArgoCD is accessible at:
 
 ```
-http://192.168.1.110:30080
+http://10.0.0.110:30080
 ```
 
 Retrieve the initial admin password:
@@ -94,7 +94,7 @@ Different applications use different sync policies depending on their criticalit
 
 ## AppProject Source Restrictions
 
-The `homelab-project.yaml` restricts which repositories can deploy to the cluster. An Application cannot be created in the `homelab` project pointing at an arbitrary repository — only the repos explicitly listed are trusted. This prevents an Application manifest from being used to bootstrap malicious content from a third-party repo.
+The `platform-project.yaml` restricts which repositories can deploy to the cluster. An Application cannot be created in the `platform` project pointing at an arbitrary repository — only the repos explicitly listed are trusted. This prevents an Application manifest from being used to bootstrap malicious content from a third-party repo.
 
 ## Design Notes & Known Pitfalls
 

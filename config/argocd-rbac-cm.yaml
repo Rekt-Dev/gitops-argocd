@@ -28,7 +28,7 @@ data:
     p, role:developer, exec, create, */*, deny
 
     # Bind groups to roles
-    g, homelab-admins, role:admin
+    g, platform-admins, role:admin
     g, dev-team, role:developer
 
   # SSO group claim attribute

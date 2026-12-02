@@ -11,7 +11,7 @@ metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
-  project: homelab
+  project: platform
   source:
     repoURL: https://github.com/Rekt-Dev/k8s-observability-stack
     targetRevision: main
